@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b20ohy7bwqu7"]
+
+[ext_resource type="Script" uid="uid://de140n2lw26kj" path="res://scripts/world.gd" id="1_nnsk1"]
+
+[node name="World" type="Node3D" unique_id=283837014]
+script = ExtResource("1_nnsk1")
