@@ -31,3 +31,5 @@ func _process(delta: float) -> void:
 		direction -= forward
 
 	position += direction.normalized() * pan_speed * delta
+	position.x = clampf(position.x, -24.0, 60.0)
+	position.z = clampf(position.z, -24.0, 60.0)

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyArchetype" format=3]
+
+[ext_resource type="Script" path="res://resources/enemy_archetype.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Ash Hexer"
+attack_profile = "mage"
+attack_reach = 5
+max_health = 91
+move_speed = 2.1
+attack_damage = 17
+attack_interval = 1.75
+gold_reward = 11
+body_radius = 0.4
+body_height = 1.55
+body_color = Color(0.48, 0.61, 0.72, 1)

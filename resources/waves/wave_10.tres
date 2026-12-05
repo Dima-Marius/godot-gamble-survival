@@ -8,6 +8,6 @@
 
 [resource]
 script = ExtResource("1_wave")
-enemies = Array[ExtResource("2_type")]([ExtResource("g"), ExtResource("b"), ExtResource("r"), ExtResource("g"), ExtResource("r"), ExtResource("b"), ExtResource("g"), ExtResource("g"), ExtResource("r"), ExtResource("b"), ExtResource("r"), ExtResource("g"), ExtResource("r"), ExtResource("b"), ExtResource("g")])
-spawn_interval = 0.98
+enemies = Array[ExtResource("2_type")]([ExtResource("g"), ExtResource("b"), ExtResource("r"), ExtResource("g"), ExtResource("r"), ExtResource("b"), ExtResource("g"), ExtResource("g"), ExtResource("r"), ExtResource("b"), ExtResource("r"), ExtResource("g"), ExtResource("r"), ExtResource("b"), ExtResource("g"), ExtResource("r"), ExtResource("b"), ExtResource("g"), ExtResource("b")])
+spawn_interval = 0.75
 gold_bonus = 60

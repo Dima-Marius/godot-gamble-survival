@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="steel"]
+albedo_color = Color(0.48, 0.58, 0.61, 1)
+metallic = 0.22
+
+[sub_resource type="StandardMaterial3D" id="leather"]
+albedo_color = Color(0.27, 0.21, 0.13, 1)
+
+[sub_resource type="BoxMesh" id="plate"]
+size = Vector3(0.44, 0.18, 0.36)
+material = SubResource("steel")
+
+[sub_resource type="BoxMesh" id="sword"]
+size = Vector3(0.12, 0.75, 0.08)
+material = SubResource("steel")
+
+[sub_resource type="BoxMesh" id="grip"]
+size = Vector3(0.31, 0.12, 0.12)
+material = SubResource("leather")
+
+[sub_resource type="SphereMesh" id="helm"]
+radius = 0.24
+height = 0.47
+radial_segments = 8
+rings = 4
+material = SubResource("steel")
+
+[node name="FieldKit" type="Node3D"]
+
+[node name="Helm" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.8, 0)
+mesh = SubResource("helm")
+
+[node name="LeftPauldron" type="MeshInstance3D" parent="."]
+position = Vector3(-0.45, 0.33, 0)
+rotation_degrees = Vector3(0, 0, -16)
+mesh = SubResource("plate")
+
+[node name="RightPauldron" type="MeshInstance3D" parent="."]
+position = Vector3(0.45, 0.33, 0)
+rotation_degrees = Vector3(0, 0, 16)
+mesh = SubResource("plate")
+
+[node name="Sword" type="MeshInstance3D" parent="."]
+position = Vector3(0.61, 0.04, 0.16)
+rotation_degrees = Vector3(0, 0, -27)
+mesh = SubResource("sword")
+
+[node name="Crossguard" type="MeshInstance3D" parent="."]
+position = Vector3(0.49, -0.22, 0.16)
+rotation_degrees = Vector3(0, 0, -27)
+mesh = SubResource("grip")

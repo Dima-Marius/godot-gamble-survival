@@ -1,0 +1,218 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="road_mat"]
+albedo_color = Color(0.37, 0.365, 0.28, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="zone_mat"]
+albedo_color = Color(0.36, 0.43, 0.32, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="edge_mat"]
+albedo_color = Color(0.46, 0.47, 0.37, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="stone_mat"]
+albedo_color = Color(0.31, 0.34, 0.33, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="trim_mat"]
+albedo_color = Color(0.49, 0.42, 0.25, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="bark_mat"]
+albedo_color = Color(0.29, 0.22, 0.15, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="pine_mat"]
+albedo_color = Color(0.23, 0.35, 0.24, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="road"]
+material = SubResource("road_mat")
+size = Vector3(17, 0.024, 3.5)
+
+[sub_resource type="BoxMesh" id="zone"]
+material = SubResource("zone_mat")
+size = Vector3(22, 0.018, 16)
+
+[sub_resource type="BoxMesh" id="edge_h"]
+material = SubResource("edge_mat")
+size = Vector3(22, 0.041, 0.055)
+
+[sub_resource type="BoxMesh" id="edge_v"]
+material = SubResource("edge_mat")
+size = Vector3(0.055, 0.041, 16)
+
+[sub_resource type="BoxMesh" id="plinth"]
+material = SubResource("stone_mat")
+size = Vector3(3.8, 0.42, 3.8)
+
+[sub_resource type="BoxMesh" id="column"]
+material = SubResource("stone_mat")
+size = Vector3(0.39, 2.15, 0.39)
+
+[sub_resource type="BoxMesh" id="cap"]
+material = SubResource("trim_mat")
+size = Vector3(0.58, 0.19, 0.58)
+
+[sub_resource type="BoxMesh" id="trunk"]
+material = SubResource("bark_mat")
+size = Vector3(0.31, 1.15, 0.31)
+
+[sub_resource type="CylinderMesh" id="canopy"]
+material = SubResource("pine_mat")
+top_radius = 0.06
+bottom_radius = 0.92
+height = 2.45
+radial_segments = 6
+
+[node name="ArenaLandmarks" type="Node3D"]
+
+[node name="BuildGround" type="MeshInstance3D" parent="."]
+position = Vector3(1, 0.008, -4)
+mesh = SubResource("zone")
+
+[node name="EnemyApproach" type="MeshInstance3D" parent="."]
+position = Vector3(5.5, 0.018, -5)
+mesh = SubResource("road")
+
+[node name="NorthMarker" type="MeshInstance3D" parent="."]
+position = Vector3(1, 0.025, -12)
+mesh = SubResource("edge_h")
+
+[node name="SouthMarker" type="MeshInstance3D" parent="."]
+position = Vector3(1, 0.025, 4)
+mesh = SubResource("edge_h")
+
+[node name="WestMarker" type="MeshInstance3D" parent="."]
+position = Vector3(-10, 0.025, -4)
+mesh = SubResource("edge_v")
+
+[node name="EastMarker" type="MeshInstance3D" parent="."]
+position = Vector3(12, 0.025, -4)
+mesh = SubResource("edge_v")
+
+[node name="CorePlinth" type="MeshInstance3D" parent="."]
+position = Vector3(-5, 0.21, -5)
+mesh = SubResource("plinth")
+
+[node name="CoreColumn0" type="MeshInstance3D" parent="."]
+position = Vector3(-6.49, 1.35, -6.49)
+mesh = SubResource("column")
+
+[node name="CoreCap0" type="MeshInstance3D" parent="."]
+position = Vector3(-6.49, 2.5, -6.49)
+mesh = SubResource("cap")
+
+[node name="CoreColumn1" type="MeshInstance3D" parent="."]
+position = Vector3(-3.51, 1.35, -6.49)
+mesh = SubResource("column")
+
+[node name="CoreCap1" type="MeshInstance3D" parent="."]
+position = Vector3(-3.51, 2.5, -6.49)
+mesh = SubResource("cap")
+
+[node name="CoreColumn2" type="MeshInstance3D" parent="."]
+position = Vector3(-6.49, 1.35, -3.51)
+mesh = SubResource("column")
+
+[node name="CoreCap2" type="MeshInstance3D" parent="."]
+position = Vector3(-6.49, 2.5, -3.51)
+mesh = SubResource("cap")
+
+[node name="CoreColumn3" type="MeshInstance3D" parent="."]
+position = Vector3(-3.51, 1.35, -3.51)
+mesh = SubResource("column")
+
+[node name="CoreCap3" type="MeshInstance3D" parent="."]
+position = Vector3(-3.51, 2.5, -3.51)
+mesh = SubResource("cap")
+
+[node name="Trunk0" type="MeshInstance3D" parent="."]
+position = Vector3(-12, 0.58, -11)
+mesh = SubResource("trunk")
+
+[node name="Canopy0" type="MeshInstance3D" parent="."]
+position = Vector3(-12, 1.97, -11)
+mesh = SubResource("canopy")
+
+[node name="Trunk1" type="MeshInstance3D" parent="."]
+position = Vector3(-13, 0.58, -7)
+mesh = SubResource("trunk")
+
+[node name="Canopy1" type="MeshInstance3D" parent="."]
+position = Vector3(-13, 1.97, -7)
+mesh = SubResource("canopy")
+
+[node name="Trunk2" type="MeshInstance3D" parent="."]
+position = Vector3(-13, 0.58, -3)
+mesh = SubResource("trunk")
+
+[node name="Canopy2" type="MeshInstance3D" parent="."]
+position = Vector3(-13, 1.97, -3)
+mesh = SubResource("canopy")
+
+[node name="Trunk3" type="MeshInstance3D" parent="."]
+position = Vector3(-13, 0.58, 2)
+mesh = SubResource("trunk")
+
+[node name="Canopy3" type="MeshInstance3D" parent="."]
+position = Vector3(-13, 1.97, 2)
+mesh = SubResource("canopy")
+
+[node name="Trunk4" type="MeshInstance3D" parent="."]
+position = Vector3(-9, 0.58, -14)
+mesh = SubResource("trunk")
+
+[node name="Canopy4" type="MeshInstance3D" parent="."]
+position = Vector3(-9, 1.97, -14)
+mesh = SubResource("canopy")
+
+[node name="Trunk5" type="MeshInstance3D" parent="."]
+position = Vector3(-7, 0.58, -15)
+mesh = SubResource("trunk")
+
+[node name="Canopy5" type="MeshInstance3D" parent="."]
+position = Vector3(-7, 1.97, -15)
+mesh = SubResource("canopy")
+
+[node name="Trunk6" type="MeshInstance3D" parent="."]
+position = Vector3(-5, 0.58, -14)
+mesh = SubResource("trunk")
+
+[node name="Canopy6" type="MeshInstance3D" parent="."]
+position = Vector3(-5, 1.97, -14)
+mesh = SubResource("canopy")
+
+[node name="Trunk7" type="MeshInstance3D" parent="."]
+position = Vector3(13, 0.58, -10)
+mesh = SubResource("trunk")
+
+[node name="Canopy7" type="MeshInstance3D" parent="."]
+position = Vector3(13, 1.97, -10)
+mesh = SubResource("canopy")
+
+[node name="Trunk8" type="MeshInstance3D" parent="."]
+position = Vector3(15, 0.58, -12)
+mesh = SubResource("trunk")
+
+[node name="Canopy8" type="MeshInstance3D" parent="."]
+position = Vector3(15, 1.97, -12)
+mesh = SubResource("canopy")
+
+[node name="Trunk9" type="MeshInstance3D" parent="."]
+position = Vector3(-9, 0.58, 7)
+mesh = SubResource("trunk")
+
+[node name="Canopy9" type="MeshInstance3D" parent="."]
+position = Vector3(-9, 1.97, 7)
+mesh = SubResource("canopy")
+
+[node name="Trunk10" type="MeshInstance3D" parent="."]
+position = Vector3(-11, 0.58, 8)
+mesh = SubResource("trunk")
+
+[node name="Canopy10" type="MeshInstance3D" parent="."]
+position = Vector3(-11, 1.97, 8)
+mesh = SubResource("canopy")

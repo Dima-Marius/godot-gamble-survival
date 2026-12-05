@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BuildingDefinition" format=3]
+
+[ext_resource type="Script" path="res://resources/building_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Cannon Tower"
+kind = 1
+cost = 95
+max_health = 160
+damage = 33
+attack_range = 6.8
+interval = 2.0
+accent = Color(0.44, 0.36, 0.31, 1)
+footprint = Vector2i(2, 1)
+splash_radius = 1.85

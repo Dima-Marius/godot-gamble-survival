@@ -10,11 +10,21 @@ The seven design pillars are cooperative survival, strategic preparation, gambli
 
 The four-phase loop, negative-or-neutral roulette, positive-only blessings, shared loss condition and freedom to mix builds are core decisions. The specific content, numbers, resource list and encounter schedule below are candidates for playtesting. The current build is described in [ARCHITECTURE.md](ARCHITECTURE.md).
 
-## Milestone 02 playtest build
+## Single-player alpha
 
-The hero defends a 500 HP fortress through ten progressively spawned waves of Grunts, Runners and Brutes. Each wave starts after 20 seconds of preparation. Kills and clears award personal gold. Between waves the hero recovers up to 85 HP, while damage to the fortress persists. The arena currently uses direct movement and a single approach.
+The hero defends a 500 HP fortress through twenty progressively spawned waves. Ranged, magical, siege and elite enemies join the original roster. The Iron Bailiff marks the hero's position for a physical strike in wave 15. The Cinder Abbot prepares a magical pulse around the core in wave 20. Preparation lasts up to 30 seconds and starts after the curse reveal. The player begins with 120 gold and gains more through combat, mining and wave clears. The hero recovers up to 85 HP between waves.
+
+The preparation phase lets the player build, upgrade, repair or sell within a marked grid. Arrow Towers fire rapidly, Cannon Towers punish clusters, Arcane Towers chain damage, Frost Towers slow enemies and Walls redirect them. Enemies route around defenses when possible and breach a structure if the fortress is sealed. A preparation button lets the player start the wave as soon as the defense is ready.
 
 The fortress falling or the hero dying ends this run. Hero death causing immediate defeat is a temporary single-player rule. The co-op design still centers defeat on the shared fortress.
+
+Each round begins with a mandatory curse reveal, then preparation, survival and resolution. Reveal time is separate from the 30-second preparation timer. The active curse expires at wave clear. A slot spin during preparation costs 50 gold and permanently adds one blessing for this run. Each preparation allows two spins. Starting gold and existing wave-clear bonuses retain their Milestone 03 values.
+
+Gold deposits pay into the same gold account as wave rewards. Timber and stone go into separate run balances. A tower uses three wood to cover up to eight gold of construction cost, and a wall does the same with three stone. Picking a resource with right-click walks to it and gathers until depleted or interrupted. Deposits replenish by time.
+
+A Chaos Stone falls on a seeded, authored wilderness location every third preparation starting at wave 2, provided the previous stone expired or was destroyed. The Pale, Runed and Crowned stones have 145, 250 and 360 HP. Landing starts with a brief impact sequence. Attacking attracts guardians, and shattering awards gold, stone, XP and a chance to fill a free equipment slot for the rarer stones. The event can remain active as an attack wave begins.
+
+Credited kills grant XP. Leveling gives an attribute point and a random draft. Strength favors damage, armor and health. Agility favors mobility, attack speed and critical hits. Intelligence favors spell power, mana and economic efficiency. The hero starts with Ember Bolt and can equip up to four active abilities plus passives. Twenty-five items occupy six slots and use preparation-only purchases and sales. Equipment modifies stats through the same rules as blessings.
 
 ## One round
 
@@ -49,22 +59,44 @@ Combat, mining, harvesting, exploration and events feed the economy. Gold is the
 
 One spin per round, with visible odds and a clear statement of the effect, target and duration. Support reproducible rolls, apply each effect once and remove temporary modifiers on expiry. Curses should invite a response. An enemy-count increase, for example, makes area damage more valuable.
 
-| Candidate outcome | Effect |
-| --- | --- |
-| SKIP | The round proceeds without a curse. |
-| BANKRUPTCY | Lose a percentage of unspent gold. |
-| BLOOD MOON | More enemies join the wave. |
-| SILENCE | Ability cooldowns increase. |
-| INFLATION | Shop prices increase. |
-| BETRAYAL | Some defenses temporarily malfunction or shut down. |
-| DEATH MARK | One identified hero takes increased damage. |
-| DOUBLE TROUBLE | Additional bosses appear. |
+| Outcome | Odds | Prototype effect |
+| --- | ---: | --- |
+| SKIP | 21.8% | The round proceeds without a curse. |
+| Bankruptcy | 8.4% | Lose 25% of current gold immediately, rounded down. |
+| Blood Moon | 10.9% | The upcoming wave has 50% more enemies, rounded up. |
+| Inflation | 10.9% | Construction, upgrades and equipment cost 35% more this round. |
+| Rage | 10.1% | Enemies move and attack 25% faster this wave. |
+| Fragile Fortress | 9.2% | Buildings and the fortress take 35% more damage this wave. |
+| Death Mark | 8.4% | The hero takes 40% more damage this wave. |
+| Betrayal | 4.2% | Marks and disables 25% of existing towers this wave, rounded up. With zero eligible towers the reveal resolves without an effect. |
+| Silence | 5.9% | Ability cooldowns are 35% longer this round. |
+| Famine | 5.9% | Gathering yields fall by 35% this round. |
+| Double Trouble | 4.2% | Two additional elite Oathbreakers join the end of the wave. |
 
 ## Divine Slots and interactions
 
 Spend fictional gold earned during the run. Every paid roll grants a benefit. The risk is the defense, gear or ability the player could have bought with that gold. Blessings generally last for the run. Candidate rarities are common, rare, epic, legendary and mythic. Later, symbol combinations may select special blessings. All fortune systems use in-game resources exclusively. Real-money wagering, purchasable gambling currency, tradable winnings and cash-outs are outside the design.
 
 Examples include attack speed, extra projectiles, mining income, tower damage, critical hits that trigger lightning or summon temporary clones, multicast, lost gold converted to permanent damage, and kills that grant permanent attributes. Store stack rules, caps, trigger conditions and durations in data as real effects are introduced.
+
+| Implemented blessing | Rarity | Effect per stack | Stack cap |
+| --- | --- | --- | ---: |
+| Sharpened Steel | Common | +12% hero damage | 3 |
+| Swift Hands | Common | +12% hero attack speed | 3 |
+| Fleet Footed | Common | +10% movement speed | 2 |
+| Fortified Soul | Common | +12% maximum hero HP, with the added HP immediately available | 3 |
+| Reinforced Towers | Common | +12% tower damage | 3 |
+| Merchant's Favor | Common | 10% lower construction costs | 2 |
+| Midas Touch | Rare | +15% gold from enemy kills | 3 |
+| Rapid Artillery | Rare | +12% tower attack speed | 3 |
+| Blood Recovery | Rare | Heal 3 hero HP per credited kill | 3 |
+| Explosive Death | Epic | Credited deaths deal 18 magical damage to up to six enemies within 2.4 units | 1 |
+| Soul Collector | Epic | Every six credited kills after acquisition grant +2 hero damage | 1 |
+| Golden Sacrifice | Legendary | Every five gold lost to curses grant +1 hero damage, with the remainder carried forward | 1 |
+
+Slot odds are weights normalized over the eligible rewards. Maxed blessings leave the pool and the displayed odds update. Hero, tower and explosion kills are all credited to the solo run. Flat damage gains from Soul Collector and Golden Sacrifice combine with additive attack bonuses. Merchant's Favor changes the base construction price before Inflation multiplies it.
+
+The alpha adds ten blessings to the original twelve. Keen Fortune, Vampiric Edge, Split Shot, Echo of the Divine and Storm Critical support critical hits, lifesteal, extra attacks and spell echoes. Prospector, Woodland Hand and Chaos Dividend reward expeditions. Arcane Pressure powers spells during Silence, and Devilbound powers hero attacks during a curse. The slot interface shows the exact pool and rules.
 
 | Candidate combination | Why a player might pursue it |
 | --- | --- |

@@ -2,6 +2,15 @@
 
 [ext_resource type="Script" uid="uid://de140n2lw26kj" path="res://scripts/world.gd" id="1_nnsk1"]
 [ext_resource type="Script" uid="uid://qwpyasvih78f" path="res://scripts/arena_camera.gd" id="2_camera"]
+[ext_resource type="Script" path="res://systems/construction_service.gd" id="9_build"]
+[ext_resource type="Script" path="res://scripts/build_preview.gd" id="10_preview"]
+[ext_resource type="Script" path="res://resources/building_definition.gd" id="11_building"]
+[ext_resource type="PackedScene" path="res://scenes/arena_landmarks.tscn" id="12_arena"]
+[ext_resource type="Resource" path="res://resources/buildings/arrow.tres" id="arrow"]
+[ext_resource type="Resource" path="res://resources/buildings/cannon.tres" id="cannon"]
+[ext_resource type="Resource" path="res://resources/buildings/arcane.tres" id="arcane"]
+[ext_resource type="Resource" path="res://resources/buildings/frost.tres" id="frost"]
+[ext_resource type="Resource" path="res://resources/buildings/wall.tres" id="wall"]
 [ext_resource type="Script" path="res://scripts/hero.gd" id="3_hero"]
 [ext_resource type="Script" path="res://scripts/health.gd" id="4_health"]
 [ext_resource type="Script" path="res://systems/wave_director.gd" id="5_director"]
@@ -57,6 +66,7 @@ ring_segments = 8
 
 [node name="World" type="Node3D" unique_id=283837014]
 script = ExtResource("1_nnsk1")
+building_catalog = Array[ExtResource("11_building")]([ExtResource("arrow"), ExtResource("cannon"), ExtResource("arcane"), ExtResource("frost"), ExtResource("wall")])
 
 [node name="Ground" type="MeshInstance3D" parent="." unique_id=80516912]
 material_override = SubResource("StandardMaterial3D_62g16")
@@ -115,3 +125,11 @@ waves = Array[ExtResource("6_wave")]([ExtResource("wave_01"), ExtResource("wave_
 script = ExtResource("7_feedback")
 
 [node name="HUD" parent="." instance=ExtResource("8_hud")]
+
+[node name="Construction" type="Node3D" parent="."]
+script = ExtResource("9_build")
+
+[node name="BuildPreview" type="Node3D" parent="."]
+script = ExtResource("10_preview")
+
+[node name="ArenaLandmarks" parent="." instance=ExtResource("12_arena")]

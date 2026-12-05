@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyArchetype" format=3]
+
+[ext_resource type="Script" path="res://resources/enemy_archetype.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "The Cinder Abbot"
+attack_profile = "mage_boss"
+attack_reach = 6.2
+max_health = 925
+move_speed = 1.75
+attack_damage = 42
+attack_interval = 2.35
+gold_reward = 85
+body_radius = 0.86
+body_height = 2.6
+body_color = Color(0.67, 0.43, 0.74, 1)

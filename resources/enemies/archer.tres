@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyArchetype" format=3]
+
+[ext_resource type="Script" path="res://resources/enemy_archetype.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Grave Archer"
+attack_profile = "ranged"
+attack_reach = 5.5
+max_health = 73
+move_speed = 2.5
+attack_damage = 13
+attack_interval = 1.55
+gold_reward = 8
+body_radius = 0.37
+body_height = 1.45
+body_color = Color(0.67, 0.53, 0.34, 1)

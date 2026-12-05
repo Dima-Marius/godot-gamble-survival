@@ -10,3 +10,5 @@ extends Resource
 @export_range(0.1, 1.0) var body_radius: float = 0.42
 @export_range(0.2, 3.0) var body_height: float = 1.4
 @export var body_color: Color = Color("#c8463e")
+@export var attack_profile := "melee"
+@export var attack_reach := 2.4

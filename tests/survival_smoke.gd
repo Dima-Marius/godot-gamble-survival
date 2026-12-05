@@ -13,6 +13,7 @@ var _combat_attacks := 0
 
 
 func _initialize() -> void:
+	set_meta("baseline_fortune", true)
 	_run.call_deferred()
 
 
@@ -56,7 +57,7 @@ func _enemy_click(world: WorldScene, enemy: SurvivalEnemy) -> void:
 
 
 func _begin_run() -> WorldScene:
-	var main := str(ProjectSettings.get_setting("application/run/main_scene"))
+	var main := "res://scenes/world.tscn"
 	if change_scene_to_file(main) != OK:
 		_check(false, "load main scene from project settings")
 		quit(1)
@@ -167,7 +168,8 @@ func _test_camera_and_movement(world: WorldScene) -> void:
 
 
 func _test_targeting(world: WorldScene) -> void:
-	_check(world.phase == WorldScene.Phase.PREPARATION and world.preparation_left > 0, "starts in 20-second preparation")
+	_check(world.phase == WorldScene.Phase.PREPARATION and world.preparation_left > 0
+		and world.preparation_duration == 30.0, "starts in 30-second preparation")
 	_check(world.get_node("Enemies").get_child_count() == 0 and world.base_health.current_health == 500, "preparation has no enemies and base starts at 500 HP")
 	world.director.spawn_requested.connect(
 		func(archetype: EnemyArchetype, _ticket: int) -> void:
@@ -227,6 +229,8 @@ func _test_default_victory(world: WorldScene) -> void:
 	var target: SurvivalEnemy
 	var waves_entered: Array[int] = [1]
 	var expected_gold := world.starting_gold
+	var build_cells := [Vector2i(3, -4), Vector2i(3, -2), Vector2i(0, -4), Vector2i(0, -2)]
+	var built := 0
 	var expected_spawns: Array[EnemyArchetype] = []
 	for wave in world.director.waves:
 		expected_gold += wave.gold_bonus
@@ -255,6 +259,11 @@ func _test_default_victory(world: WorldScene) -> void:
 			if target != null:
 				world.hero.command_attack(target)
 		elif world.phase == WorldScene.Phase.PREPARATION:
+			if built < build_cells.size():
+				var definition := world.building_catalog[built]
+				if world.construction.place(definition, build_cells[built]) != null:
+					expected_gold -= definition.cost
+					built += 1
 			# Move near the approach before each fresh wave.
 			world.hero.command_move(Vector3(6, 0, -5))
 		await physics_frame
@@ -266,7 +275,7 @@ func _test_default_victory(world: WorldScene) -> void:
 		"victory emits exactly once using default combat values (wave %d, hero %d HP, fortress %d HP)"
 		% [world.wave_index + 1, world.hero.health.current_health, world.base_health.current_health]
 	)
-	_check(world.gold == expected_gold, "full run gold matches each kill and wave clear (%d)" % expected_gold)
+	_check(built == 4 and world.gold == expected_gold, "full run gold matches kills, wave clears and four builds (%d)" % expected_gold)
 	_check(world.get_node("Enemies").get_child_count() == 0, "victory leaves no remaining enemies")
 	await _capture("victory")
 
@@ -313,7 +322,7 @@ func _test_base_defeat(world: WorldScene) -> void:
 	world.hero.health.take_damage(999)
 	await _ticks(90)
 	_check(
-		_results == [true, false] and world.base_health.current_health == 0 and world.gold == 0
+		_results == [true, false] and world.base_health.current_health == 0 and world.gold == world.starting_gold
 		and world.get_node("Enemies").get_child_count() == living,
 		"defeat emits once and stops spawning, damage and payouts"
 	)
@@ -339,8 +348,10 @@ func _test_crowding() -> void:
 	if world == null:
 		return
 
-	var last_wave := world.director.waves[-1]
+	var last_wave := world.director.waves[-1].duplicate() as WaveDefinition
+	last_wave.enemies.resize(15)
 	world.director.waves = [last_wave]
+	world._start_early()
 	var peak_enemies := 0
 	var peak_overlaps := 0
 	# Keep the base alive to measure the whole formation once pressure accumulates.

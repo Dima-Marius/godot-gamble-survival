@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="FortuneCatalog" format=3]
+
+[ext_resource type="Script" path="res://resources/fortune_catalog.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+curses = Array[Dictionary]([
+{"id": "skip", "title": "SKIP", "weight": 26, "description": "No curse this round."},
+{"id": "bankruptcy", "title": "Bankruptcy", "weight": 10, "description": "Lose 25% of current gold immediately.", "trigger": "gold_loss", "amount": 0.25},
+{"id": "blood_moon", "title": "Blood Moon", "weight": 13, "description": "The upcoming wave has 50% more enemies. Fractions round up.", "stat": "enemy_population", "factor": 1.5},
+{"id": "inflation", "title": "Inflation", "weight": 13, "description": "Construction, upgrades and equipment cost 35% more this round.", "stat": "construction_cost", "factor": 1.35, "second_stat": "upgrade_cost", "third_stat": "shop_cost"},
+{"id": "rage", "title": "Rage", "weight": 12, "description": "Enemies move and attack 25% faster this wave.", "stat": "enemy_speed", "factor": 1.25, "second_stat": "enemy_attack_speed"},
+{"id": "fragile_fortress", "title": "Fragile Fortress", "weight": 11, "description": "Buildings and the fortress take 35% more damage this wave.", "stat": "structure_damage_received", "factor": 1.35},
+{"id": "death_mark", "title": "Death Mark", "weight": 10, "description": "Your hero takes 40% more damage this wave.", "stat": "hero_damage_received", "factor": 1.4},
+{"id": "betrayal", "title": "Betrayal", "weight": 5, "description": "25% of existing towers go dormant for this wave. At least one if eligible.", "trigger": "dormant", "amount": 0.25},
+{"id":"silence","title":"Silence","weight":7,"description":"Ability cooldowns are 35% longer this round.","stat":"ability_cooldown","factor":1.35},
+{"id":"famine","title":"Famine","weight":7,"description":"Gathering yields are 35% lower this round.","stat":"gathering","factor":0.65},
+{"id":"double_trouble","title":"Double Trouble","weight":5,"description":"Two elite Oathbreakers join the end of the wave.","trigger":"elites","amount":2}
+])
+blessings = Array[Dictionary]([
+{"id": "steel", "title": "Sharpened Steel", "rarity": "Common", "weight": 14, "cap": 3, "description": "+12% hero attack damage per stack.", "stat": "hero_damage", "add": 0.12, "symbols": ["Blade", "Blade", "Sun"]},
+{"id": "hands", "title": "Swift Hands", "rarity": "Common", "weight": 13, "cap": 3, "description": "+12% hero attack speed per stack.", "stat": "hero_attack_speed", "add": 0.12, "symbols": ["Blade", "Wing", "Wing"]},
+{"id": "fleet", "title": "Fleet Footed", "rarity": "Common", "weight": 10, "cap": 2, "description": "+10% hero move speed per stack.", "stat": "hero_speed", "add": 0.1, "symbols": ["Wing", "Wing", "Sun"]},
+{"id": "soul", "title": "Fortified Soul", "rarity": "Common", "weight": 12, "cap": 3, "description": "+12% maximum hero HP per stack. Gain the added HP immediately.", "stat": "hero_health", "add": 0.12, "symbols": ["Heart", "Heart", "Sun"]},
+{"id": "towers", "title": "Reinforced Towers", "rarity": "Common", "weight": 12, "cap": 3, "description": "+12% tower damage per stack.", "stat": "tower_damage", "add": 0.12, "symbols": ["Keep", "Keep", "Blade"]},
+{"id": "merchant", "title": "Merchant's Favor", "rarity": "Common", "weight": 10, "cap": 2, "description": "10% lower construction costs per stack.", "stat": "construction_cost", "add": -0.1, "symbols": ["Coin", "Keep", "Coin"]},
+{"id": "midas", "title": "Midas Touch", "rarity": "Rare", "weight": 8, "cap": 3, "description": "+15% enemy kill gold per stack.", "stat": "gold_reward", "add": 0.15, "symbols": ["Coin", "Coin", "Sun"]},
+{"id": "artillery", "title": "Rapid Artillery", "rarity": "Rare", "weight": 8, "cap": 3, "description": "+12% tower attack speed per stack.", "stat": "tower_attack_speed", "add": 0.12, "symbols": ["Keep", "Wing", "Keep"]},
+{"id": "recovery", "title": "Blood Recovery", "rarity": "Rare", "weight": 7, "cap": 3, "description": "Restore 3 hero HP per credited kill per stack.", "stat": "", "add": 0, "symbols": ["Heart", "Blade", "Heart"], "trigger": "kill_heal", "amount": 3},
+{"id": "explosive", "title": "Explosive Death", "rarity": "Epic", "weight": 4, "cap": 1, "description": "Credited deaths deal 18 magic damage to up to 6 enemies within 2.4 units. Up to 4 links per chain.", "stat": "", "add": 0, "symbols": ["Flame", "Flame", "Keep"], "trigger": "explosion", "amount": 18, "radius": 2.4, "target_cap": 6},
+{"id": "collector", "title": "Soul Collector", "rarity": "Epic", "weight": 4, "cap": 1, "description": "Every 6 credited kills after acquisition grant +2 hero damage for the run.", "stat": "", "add": 0, "symbols": ["Sun", "Heart", "Blade"], "trigger": "kill_damage", "amount": 2, "every": 6},
+{"id": "sacrifice", "title": "Golden Sacrifice", "rarity": "Legendary", "weight": 2, "cap": 1, "description": "Gain +1 hero damage per 5 gold lost to curses, carrying the remainder forward.", "stat": "", "add": 0, "symbols": ["Coin", "Flame", "Sun"], "trigger": "curse_loss_damage", "amount": 1, "every": 5},
+{"id":"keen","title":"Keen Fortune","rarity":"Common","weight":9,"cap":2,"description":"+8 percentage points critical chance per stack.","stat":"crit_chance","flat":0.08,"symbols":["Blade","Sun","Blade"]},
+{"id":"vampiric","title":"Vampiric Edge","rarity":"Rare","weight":7,"cap":2,"description":"+8 percentage points lifesteal per stack.","stat":"lifesteal","flat":0.08,"symbols":["Heart","Flame","Heart"]},
+{"id":"split","title":"Split Shot","rarity":"Epic","weight":4,"cap":1,"description":"Hero attacks also strike a nearby enemy for 45% of attack damage.","stat":"extra_projectile","flat":0.45,"symbols":["Wing","Blade","Wing"]},
+{"id":"multicast","title":"Echo of the Divine","rarity":"Epic","weight":4,"cap":2,"description":"+14 percentage points chance for damaging spells to echo at half damage.","stat":"multicast","flat":0.14,"symbols":["Sun","Sun","Flame"]},
+{"id":"storm","title":"Storm Critical","rarity":"Legendary","weight":2,"cap":1,"description":"Hero critical attacks arc to an additional enemy for 60% damage.","stat":"crit_lightning","flat":0.6,"symbols":["Blade","Flame","Keep"]},
+{"id":"prospector","title":"Prospector","rarity":"Common","weight":9,"cap":2,"description":"+30% gold when mining per stack.","stat":"mining","add":0.3,"symbols":["Coin","Blade","Coin"]},
+{"id":"woodland","title":"Woodland Hand","rarity":"Common","weight":9,"cap":2,"description":"+30% wood when harvesting per stack.","stat":"harvesting","add":0.3,"symbols":["Keep","Sun","Wing"]},
+{"id":"chaos_profit","title":"Chaos Dividend","rarity":"Rare","weight":6,"cap":2,"description":"+25% gold from Chaos Stones per stack.","stat":"chaos_reward","add":0.25,"symbols":["Flame","Coin","Coin"]},
+{"id":"arcane_pressure","title":"Arcane Pressure","rarity":"Epic","weight":4,"cap":1,"description":"Spells gain 30% power while Silence is active.","stat":"arcane_pressure","flat":0.3,"symbols":["Sun","Flame","Wing"]},
+{"id":"devilbound","title":"Devilbound","rarity":"Rare","weight":5,"cap":1,"description":"Hero attacks gain 22% power during an active curse.","stat":"curse_power","add":0.22,"symbols":["Flame","Blade","Heart"]}
+])

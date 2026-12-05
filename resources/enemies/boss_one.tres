@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyArchetype" format=3]
+
+[ext_resource type="Script" path="res://resources/enemy_archetype.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "The Iron Bailiff"
+attack_profile = "siege_boss"
+attack_reach = 4.2
+max_health = 620
+move_speed = 1.6
+attack_damage = 55
+attack_interval = 2.2
+gold_reward = 65
+body_radius = 0.93
+body_height = 2.6
+body_color = Color(0.64, 0.36, 0.30, 1)

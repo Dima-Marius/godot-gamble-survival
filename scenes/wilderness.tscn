@@ -1,0 +1,154 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/wilderness_site.gd" id="1"]
+
+[sub_resource type="PlaneMesh" id="ground"]
+size = Vector2(84, 84)
+
+[sub_resource type="StandardMaterial3D" id="earth"]
+albedo_color = Color(0.24, 0.29, 0.23, 1)
+
+[sub_resource type="StandardMaterial3D" id="road_mat"]
+albedo_color = Color(0.34, 0.325, 0.26, 1)
+
+[sub_resource type="StandardMaterial3D" id="ruin_mat"]
+albedo_color = Color(0.42, 0.43, 0.38, 1)
+
+[sub_resource type="StandardMaterial3D" id="rune_mat"]
+albedo_color = Color(0.68, 0.47, 0.39, 1)
+
+[sub_resource type="BoxMesh" id="road"]
+size = Vector3(3.2, 0.035, 18)
+material = SubResource("road_mat")
+
+[sub_resource type="BoxMesh" id="base"]
+size = Vector3(2.6, 0.32, 2.2)
+material = SubResource("ruin_mat")
+
+[sub_resource type="BoxMesh" id="pillar"]
+size = Vector3(0.66, 2.9, 0.72)
+material = SubResource("ruin_mat")
+
+[sub_resource type="PrismMesh" id="rune"]
+size = Vector3(1.0, 1.35, 0.86)
+material = SubResource("rune_mat")
+
+[node name="Wilderness" type="Node3D"]
+
+[node name="OuterGround" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.07, 0)
+mesh = SubResource("ground")
+material_override = SubResource("earth")
+
+[node name="GoldNorth" type="MeshInstance3D" parent="."]
+position = Vector3(16, 0, -14)
+script = ExtResource("1")
+kind = 0
+yield_amount = 17
+reserve = 4
+
+[node name="GoldSouth" type="MeshInstance3D" parent="."]
+position = Vector3(14, 0, 13)
+script = ExtResource("1")
+kind = 0
+yield_amount = 16
+reserve = 4
+
+[node name="GoldWest" type="MeshInstance3D" parent="."]
+position = Vector3(-22, 0, -9)
+script = ExtResource("1")
+kind = 0
+yield_amount = 21
+reserve = 3
+
+[node name="TimberNorth" type="MeshInstance3D" parent="."]
+position = Vector3(1, 0, -17)
+script = ExtResource("1")
+kind = 1
+yield_amount = 9
+reserve = 6
+
+[node name="TimberWest" type="MeshInstance3D" parent="."]
+position = Vector3(-15, 0, 2)
+script = ExtResource("1")
+kind = 1
+yield_amount = 10
+reserve = 5
+
+[node name="TimberEast" type="MeshInstance3D" parent="."]
+position = Vector3(27, 0, 5)
+script = ExtResource("1")
+kind = 1
+yield_amount = 12
+reserve = 5
+
+[node name="StoneSouth" type="MeshInstance3D" parent="."]
+position = Vector3(4, 0, 11)
+script = ExtResource("1")
+kind = 2
+yield_amount = 8
+reserve = 6
+
+[node name="StoneWest" type="MeshInstance3D" parent="."]
+position = Vector3(-19, 0, -3)
+script = ExtResource("1")
+kind = 2
+yield_amount = 10
+reserve = 5
+
+[node name="StoneEast" type="MeshInstance3D" parent="."]
+position = Vector3(26, 0, -18)
+script = ExtResource("1")
+kind = 2
+yield_amount = 12
+reserve = 5
+
+[node name="NorthFall" type="Marker3D" parent="."]
+position = Vector3(8, 0, -19)
+
+[node name="EastFall" type="Marker3D" parent="."]
+position = Vector3(23, 0, -6)
+
+[node name="SouthFall" type="Marker3D" parent="."]
+position = Vector3(3, 0, 16)
+
+[node name="WestFall" type="Marker3D" parent="."]
+position = Vector3(-20, 0, 5)
+
+[node name="OuterRuin" type="Marker3D" parent="."]
+position = Vector3(-23, 0, -20)
+
+[node name="NorthShrine" type="Marker3D" parent="."]
+position = Vector3(5, 0, -13)
+
+[node name="NorthRoad" type="MeshInstance3D" parent="."]
+position = Vector3(3, 0.015, -18)
+mesh = SubResource("road")
+
+[node name="WestRoad" type="MeshInstance3D" parent="."]
+position = Vector3(-16.5, 0.015, 2.2)
+rotation_degrees = Vector3(0, -51, 0)
+mesh = SubResource("road")
+
+[node name="ShrinePlinth" type="MeshInstance3D" parent="NorthShrine"]
+position = Vector3(0, 0.16, 0)
+mesh = SubResource("base")
+
+[node name="ShrineSigil" type="MeshInstance3D" parent="NorthShrine"]
+position = Vector3(0, 0.98, 0)
+rotation_degrees = Vector3(0, 35, 0)
+mesh = SubResource("rune")
+
+[node name="BrokenPillar" type="MeshInstance3D" parent="OuterRuin"]
+position = Vector3(0, 1.38, 0)
+rotation_degrees = Vector3(0, 0, 12)
+mesh = SubResource("pillar")
+
+[node name="FallenLintel" type="MeshInstance3D" parent="OuterRuin"]
+position = Vector3(1.35, 0.46, 0)
+rotation_degrees = Vector3(0, 20, 72)
+mesh = SubResource("pillar")
+
+[node name="CrackedFoundation" type="MeshInstance3D" parent="OuterRuin"]
+position = Vector3(0.53, 0.13, 0.4)
+mesh = SubResource("base")

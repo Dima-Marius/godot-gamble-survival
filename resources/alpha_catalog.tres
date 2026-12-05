@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="AlphaCatalog" format=3]
+
+[ext_resource type="Script" path="res://resources/alpha_catalog.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+abilities = Array[Dictionary]([
+{"id": 0, "title": "Ember Bolt", "kind": "ground", "mana": 20, "cooldown": 3.8, "power": 45, "radius": 2.1, "reach": 10, "description": "Blast enemies around the cursor."},
+{"id": 1, "title": "Forked Lightning", "kind": "chain", "mana": 27, "cooldown": 6, "power": 39, "radius": 2.9, "reach": 10, "description": "Hit a target and jump to up to two nearby enemies."},
+{"id": 2, "title": "Whirlwind", "kind": "self_blast", "mana": 18, "cooldown": 5, "power": 45, "radius": 2.9, "reach": 0, "description": "Strike enemies around the hero."},
+{"id": 3, "title": "Frost Nova", "kind": "frost", "mana": 26, "cooldown": 7, "power": 30, "radius": 3.7, "reach": 0, "description": "Damage and slow enemies around the hero."},
+{"id": 4, "title": "Falling Star", "kind": "meteor", "mana": 38, "cooldown": 10, "power": 75, "radius": 3.3, "reach": 12, "description": "Mark the ground. A star hits after one second."},
+{"id": 5, "title": "Veilstep", "kind": "blink", "mana": 16, "cooldown": 5.5, "power": 0, "radius": 0, "reach": 7, "description": "Teleport to an open tile within range."},
+{"id": 6, "title": "Blood Pact", "kind": "pact", "mana": 0, "cooldown": 10, "power": 28, "radius": 0, "reach": 0, "description": "Trade 28 HP for mana and a short shield."},
+{"id": 7, "title": "Mending Aura", "kind": "heal", "mana": 35, "cooldown": 10, "power": 70, "radius": 0, "reach": 0, "description": "Restore health to the hero and a nearby fortress."},
+{"id": 8, "title": "Summon Sentinel", "kind": "guardian", "mana": 40, "cooldown": 13, "power": 22, "radius": 4, "reach": 8, "description": "Place a sentinel that repeatedly strikes nearby enemies."},
+{"id": 9, "title": "Poison Cloud", "kind": "cloud", "mana": 27, "cooldown": 9, "power": 13, "radius": 3, "reach": 9, "description": "Damage enemies in an area over four pulses."},
+{"id": 10, "title": "Executioner's Mark", "kind": "execute", "mana": 23, "cooldown": 6, "power": 60, "radius": 1.8, "reach": 9, "description": "Deal double damage to a target below 35% health."},
+{"id": 11, "title": "Ward of Ash", "kind": "shield", "mana": 30, "cooldown": 10, "power": 72, "radius": 0, "reach": 0, "description": "Absorb damage for up to five seconds."},
+{"id": 12, "title": "Life Drain", "kind": "drain", "mana": 25, "cooldown": 7, "power": 62, "radius": 1.8, "reach": 8, "description": "Damage a target and recover half the damage as health."},
+{"id": 13, "title": "Twin Casting", "kind": "passive", "mana": 0, "cooldown": 0, "power": 0, "radius": 0, "reach": 0, "description": "Adds 25% multicast.", "stat": "multicast", "flat": 0.25},
+{"id": 14, "title": "Keen Edge", "kind": "passive", "mana": 0, "cooldown": 0, "power": 0, "radius": 0, "reach": 0, "description": "Adds 16% crit chance.", "stat": "crit_chance", "flat": 0.16},
+{"id": 15, "title": "Death Echo", "kind": "passive", "mana": 0, "cooldown": 0, "power": 0, "radius": 0, "reach": 0, "description": "Adds 22% death echo.", "stat": "death_echo", "flat": 0.22}
+])
+gear = Array[Dictionary]([
+{"id": 0, "title": "Iron Longsword", "slot": 0, "price": 55, "stat": "hero_damage", "rarity": "Common", "add": 0.15},
+{"id": 1, "title": "Ashwood Bow", "slot": 0, "price": 70, "stat": "hero_attack_speed", "rarity": "Rare", "add": 0.14},
+{"id": 2, "title": "Stormblade", "slot": 0, "price": 110, "stat": "crit_chance", "rarity": "Epic", "flat": 0.12},
+{"id": 3, "title": "Sanguine Axe", "slot": 0, "price": 105, "stat": "lifesteal", "rarity": "Rare", "flat": 0.09},
+{"id": 4, "title": "Scout Boots", "slot": 1, "price": 40, "stat": "hero_speed", "rarity": "Common", "add": 0.12},
+{"id": 5, "title": "Froststep Sabatons", "slot": 1, "price": 70, "stat": "hero_speed", "rarity": "Rare", "add": 0.21},
+{"id": 6, "title": "Warden Greaves", "slot": 1, "price": 65, "stat": "armor", "rarity": "Rare", "flat": 4},
+{"id": 7, "title": "Raven Treads", "slot": 1, "price": 80, "stat": "ability_cooldown", "rarity": "Rare", "add": -0.15},
+{"id": 8, "title": "Padded Vest", "slot": 2, "price": 48, "stat": "hero_health", "rarity": "Common", "add": 0.12},
+{"id": 9, "title": "Forged Plate", "slot": 2, "price": 105, "stat": "armor", "rarity": "Rare", "flat": 11},
+{"id": 10, "title": "Mourner's Mail", "slot": 2, "price": 102, "stat": "hero_health", "rarity": "Rare", "add": 0.25},
+{"id": 11, "title": "Witchguard Mantle", "slot": 2, "price": 90, "stat": "ability_power", "rarity": "Rare", "add": 0.23},
+{"id": 12, "title": "Copper Signet", "slot": 3, "price": 48, "stat": "gold_reward", "rarity": "Common", "add": 0.15},
+{"id": 13, "title": "Sapphire Loop", "slot": 3, "price": 78, "stat": "mana_regen", "rarity": "Rare", "add": 0.45},
+{"id": 14, "title": "Blood Jasper", "slot": 3, "price": 92, "stat": "lifesteal", "rarity": "Rare", "flat": 0.12},
+{"id": 15, "title": "Duelist Ring", "slot": 3, "price": 99, "stat": "crit_damage", "rarity": "Rare", "flat": 0.25},
+{"id": 16, "title": "Miner's Pick", "slot": 4, "price": 36, "stat": "mining", "rarity": "Common", "add": 0.38},
+{"id": 17, "title": "Briar Hatchet", "slot": 4, "price": 38, "stat": "harvesting", "rarity": "Common", "add": 0.42},
+{"id": 18, "title": "Mason's Square", "slot": 4, "price": 70, "stat": "construction_cost", "rarity": "Rare", "add": -0.14},
+{"id": 19, "title": "Siegewright Kit", "slot": 4, "price": 104, "stat": "tower_damage", "rarity": "Rare", "add": 0.2},
+{"id": 20, "title": "Stonebreaker Chisel", "slot": 4, "price": 45, "stat": "quarrying", "rarity": "Common", "add": 0.46},
+{"id": 21, "title": "Meteor Compass", "slot": 5, "price": 83, "stat": "chaos_reward", "rarity": "Rare", "add": 0.38},
+{"id": 22, "title": "Crown Fragment", "slot": 5, "price": 113, "stat": "multicast", "rarity": "Epic", "flat": 0.19},
+{"id": 23, "title": "Devil's Writ", "slot": 5, "price": 117, "stat": "curse_power", "rarity": "Epic", "add": 0.26},
+{"id": 24, "title": "Storm Chalice", "slot": 5, "price": 125, "stat": "crit_lightning", "rarity": "Epic", "flat": 0.32}
+])

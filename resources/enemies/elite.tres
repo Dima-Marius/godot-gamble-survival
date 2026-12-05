@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyArchetype" format=3]
+
+[ext_resource type="Script" path="res://resources/enemy_archetype.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Oathbreaker"
+attack_profile = "melee"
+attack_reach = 2.4
+max_health = 215
+move_speed = 2.25
+attack_damage = 28
+attack_interval = 1.45
+gold_reward = 22
+body_radius = 0.58
+body_height = 1.77
+body_color = Color(0.69, 0.48, 0.78, 1)
