@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-05 · Milestone 02 Core Survival Gameplay
+
+- Added composed health, hero pursuit and repeated attacks, plus three enemy archetypes with local melee retaliation and spacing at the fortress.
+- Added ten data-driven waves, a 20-second preparation countdown, personal gold, wave completion bonuses and 85 HP of provisional hero recovery between waves. Fortress damage carries over.
+- Added the run HUD, world-space health bars, attack trace, selection ring, damage and gold popups, terminal overlays and restart. Hero death is a temporary single-player defeat condition.
+- Added automated verification for movement and camera regressions, click-to-target, canceled pursuit, damage and attack cadence, spawn pacing, exact rewards, all ten waves, both defeat paths, restart, and crowd spacing.
+
+Godot 4.7.2 passed 42 checks headless and 47 in a clean Forward+/D3D12 checkout, including five frame captures. The default automated clear earned 935 gold and finished with 50 hero HP and 485 fortress HP. Godot reported certificate-store and shader-cache write diagnostics in this environment. The main scene and rendered tests completed.
+
+Combat values are provisional. Direct movement on the open plane permits some contact overlap. The camera can still pan outside the arena. Use hands-on playtesting for balance and feedback.
+
 ## 2026-12-05 · Foundation
 
 - Captured the original project sources as a Git revision before refactoring. The baseline bundle contains both the original and the validated foundation.

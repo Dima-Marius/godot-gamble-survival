@@ -1,6 +1,6 @@
 # Working on Devil's Gamble
 
-Devil's Gamble is a Godot 4.7.2 / GDScript game for Windows PC, targeting Steam. One developer owns the design and approves each increment. The product goal is four heroes defending one fortress in an online co-op survival roguelike. The runnable project is a single-player movement prototype.
+Devil's Gamble is a Godot 4.7.2 / GDScript game for Windows PC, targeting Steam. One developer owns the design and approves each increment. The product goal is four heroes defending one fortress in an online co-op survival roguelike. The runnable project is a ten-wave, single-player survival prototype.
 
 ## Before editing
 
@@ -10,7 +10,7 @@ Devil's Gamble is a Godot 4.7.2 / GDScript game for Windows PC, targeting Steam.
 
 ## Current approval boundary
 
-The first execution covers inspection, documentation, structure, behavior-preserving refactoring, validation and a Git baseline. It ends at the foundation review. New mechanics, multiplayer, roulette, slots, final art/UI and speculative systems require a subsequent approved task. A recommendation in the roadmap is a proposal. Stop at each agreed checkpoint and report results.
+Milestone 02 authorizes the core survival loop through ten waves and a restartable win or loss. Multiplayer, construction, gathering, roulette, slots, Chaos Stones, ability drafting, equipment, final art, a main menu and permanent progression require a subsequent approved task. A recommendation in the roadmap is a proposal. Stop at each agreed checkpoint and report results.
 
 ## Implementation conventions
 

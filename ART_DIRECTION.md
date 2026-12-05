@@ -11,11 +11,13 @@ Use stylized, relatively low-poly 3D models with distinct silhouettes, restraine
 | Element now | Visual role |
 | --- | --- |
 | Blue capsule | The player's hero. Preserve identification at both zoom limits. |
-| Red capsule | An approaching enemy. |
+| Red capsule, small amber capsule, broad violet capsule | Grunt, Runner and Brute. Color and silhouette distinguish roles. |
 | Gold cube | The shared fortress. It should remain easy to find as the camera moves. |
 | Muted green plane, directional light and shadows | Show heading, distance and contact with the ground. |
 
 The World scene contains the original placeholder meshes and materials. Its orthographic camera begins at (18, 24, 18), facing the origin, at size 22. These are tested prototype settings. Future assets should be evaluated from the gameplay camera before detailing them.
+
+The survival build uses a cyan selection ring, billboard health bars, brief hit flashes, a short attack trace and floating damage or gold. The temporary native HUD puts wave information at the upper left and health and gold along the bottom to leave the approach readable.
 
 ## Effects and interface
 

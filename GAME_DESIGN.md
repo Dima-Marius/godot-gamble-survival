@@ -10,6 +10,12 @@ The seven design pillars are cooperative survival, strategic preparation, gambli
 
 The four-phase loop, negative-or-neutral roulette, positive-only blessings, shared loss condition and freedom to mix builds are core decisions. The specific content, numbers, resource list and encounter schedule below are candidates for playtesting. The current build is described in [ARCHITECTURE.md](ARCHITECTURE.md).
 
+## Milestone 02 playtest build
+
+The hero defends a 500 HP fortress through ten progressively spawned waves of Grunts, Runners and Brutes. Each wave starts after 20 seconds of preparation. Kills and clears award personal gold. Between waves the hero recovers up to 85 HP, while damage to the fortress persists. The arena currently uses direct movement and a single approach.
+
+The fortress falling or the hero dying ends this run. Hero death causing immediate defeat is a temporary single-player rule. The co-op design still centers defeat on the shared fortress.
+
 ## One round
 
 | Phase | Player experience |
