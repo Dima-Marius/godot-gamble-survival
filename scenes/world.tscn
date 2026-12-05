@@ -1,6 +1,74 @@
 [gd_scene format=3 uid="uid://b20ohy7bwqu7"]
 
 [ext_resource type="Script" uid="uid://de140n2lw26kj" path="res://scripts/world.gd" id="1_nnsk1"]
+[ext_resource type="Script" uid="uid://qwpyasvih78f" path="res://scripts/arena_camera.gd" id="2_camera"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_62g16"]
+albedo_color = Color(0.32156864, 0.41960785, 0.25882354, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_w86iu"]
+size = Vector2(60, 60)
+
+[sub_resource type="Environment" id="Environment_j1mir"]
+background_mode = 1
+background_color = Color(0.16078432, 0.20784314, 0.1764706, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tuoq5"]
+albedo_color = Color(0.25882354, 0.5294118, 0.9607843, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ub3ja"]
+radius = 0.45
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nr7o1"]
+albedo_color = Color(0.83137256, 0.6862745, 0.21568628, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6aqmv"]
+size = Vector3(3, 3, 3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fgl88"]
+albedo_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_bc258"]
+radius = 0.4
+height = 1.4
 
 [node name="World" type="Node3D" unique_id=283837014]
 script = ExtResource("1_nnsk1")
+
+[node name="Ground" type="MeshInstance3D" parent="." unique_id=80516912]
+material_override = SubResource("StandardMaterial3D_62g16")
+mesh = SubResource("PlaneMesh_w86iu")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1931278440]
+transform = Transform3D(0.81915206, 0.46984634, -0.32898995, 0, 0.57357645, 0.81915206, 0.57357645, -0.6710101, 0.46984634, 0, 0, 0)
+light_energy = 1.2
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1337931470]
+environment = SubResource("Environment_j1mir")
+
+[node name="Camera" type="Camera3D" parent="." unique_id=1420192761]
+transform = Transform3D(0.70710677, -0.48507127, 0.51449573, 0, 0.72760683, 0.6859944, -0.70710677, -0.48507127, 0.51449573, 18, 24, 18)
+projection = 1
+current = true
+size = 22.0
+script = ExtResource("2_camera")
+
+[node name="Hero" type="MeshInstance3D" parent="." unique_id=1851122402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+material_override = SubResource("StandardMaterial3D_tuoq5")
+mesh = SubResource("CapsuleMesh_ub3ja")
+
+[node name="Base" type="MeshInstance3D" parent="." unique_id=1408400125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.5, -5)
+material_override = SubResource("StandardMaterial3D_nr7o1")
+mesh = SubResource("BoxMesh_6aqmv")
+
+[node name="Enemy" type="MeshInstance3D" parent="." unique_id=1387557172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.7, -5)
+material_override = SubResource("StandardMaterial3D_fgl88")
+mesh = SubResource("CapsuleMesh_bc258")
