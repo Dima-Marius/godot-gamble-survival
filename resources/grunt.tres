@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnemyArchetype" format=3]
+
+[ext_resource type="Script" path="res://resources/enemy_archetype.gd" id="1_type"]
+
+[resource]
+script = ExtResource("1_type")
+display_name = "Grunt"
+max_health = 65
+move_speed = 2.4
+attack_damage = 9
+attack_interval = 1.2
+gold_reward = 6
+body_radius = 0.42
+body_height = 1.4
+body_color = Color(0.79, 0.21, 0.18, 1)

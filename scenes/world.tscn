@@ -2,6 +2,22 @@
 
 [ext_resource type="Script" uid="uid://de140n2lw26kj" path="res://scripts/world.gd" id="1_nnsk1"]
 [ext_resource type="Script" uid="uid://qwpyasvih78f" path="res://scripts/arena_camera.gd" id="2_camera"]
+[ext_resource type="Script" path="res://scripts/hero.gd" id="3_hero"]
+[ext_resource type="Script" path="res://scripts/health.gd" id="4_health"]
+[ext_resource type="Script" path="res://systems/wave_director.gd" id="5_director"]
+[ext_resource type="Script" path="res://resources/wave_definition.gd" id="6_wave"]
+[ext_resource type="Script" path="res://scripts/arena_feedback.gd" id="7_feedback"]
+[ext_resource type="PackedScene" path="res://ui/survival_hud.tscn" id="8_hud"]
+[ext_resource type="Resource" path="res://resources/waves/wave_01.tres" id="wave_01"]
+[ext_resource type="Resource" path="res://resources/waves/wave_02.tres" id="wave_02"]
+[ext_resource type="Resource" path="res://resources/waves/wave_03.tres" id="wave_03"]
+[ext_resource type="Resource" path="res://resources/waves/wave_04.tres" id="wave_04"]
+[ext_resource type="Resource" path="res://resources/waves/wave_05.tres" id="wave_05"]
+[ext_resource type="Resource" path="res://resources/waves/wave_06.tres" id="wave_06"]
+[ext_resource type="Resource" path="res://resources/waves/wave_07.tres" id="wave_07"]
+[ext_resource type="Resource" path="res://resources/waves/wave_08.tres" id="wave_08"]
+[ext_resource type="Resource" path="res://resources/waves/wave_09.tres" id="wave_09"]
+[ext_resource type="Resource" path="res://resources/waves/wave_10.tres" id="wave_10"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_62g16"]
 albedo_color = Color(0.32156864, 0.41960785, 0.25882354, 1)
@@ -29,12 +45,15 @@ albedo_color = Color(0.83137256, 0.6862745, 0.21568628, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_6aqmv"]
 size = Vector3(3, 3, 3)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fgl88"]
-albedo_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
+[sub_resource type="StandardMaterial3D" id="RingMaterial"]
+shading_mode = 0
+albedo_color = Color(0.46, 0.83, 0.96, 1)
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_bc258"]
-radius = 0.4
-height = 1.4
+[sub_resource type="TorusMesh" id="RingMesh"]
+inner_radius = 0.60
+outer_radius = 0.68
+rings = 24
+ring_segments = 8
 
 [node name="World" type="Node3D" unique_id=283837014]
 script = ExtResource("1_nnsk1")
@@ -62,13 +81,37 @@ script = ExtResource("2_camera")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 material_override = SubResource("StandardMaterial3D_tuoq5")
 mesh = SubResource("CapsuleMesh_ub3ja")
+script = ExtResource("3_hero")
+
+[node name="Health" type="Node" parent="Hero"]
+script = ExtResource("4_health")
+max_health = 325
+
+[node name="SelectionCircle" type="MeshInstance3D" parent="Hero"]
+position = Vector3(0, -0.85, 0)
+material_override = SubResource("RingMaterial")
+cast_shadow = 0
+mesh = SubResource("RingMesh")
 
 [node name="Base" type="MeshInstance3D" parent="." unique_id=1408400125]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.5, -5)
 material_override = SubResource("StandardMaterial3D_nr7o1")
 mesh = SubResource("BoxMesh_6aqmv")
 
-[node name="Enemy" type="MeshInstance3D" parent="." unique_id=1387557172]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.7, -5)
-material_override = SubResource("StandardMaterial3D_fgl88")
-mesh = SubResource("CapsuleMesh_bc258")
+[node name="Health" type="Node" parent="Base"]
+script = ExtResource("4_health")
+max_health = 500
+
+[node name="Enemies" type="Node3D" parent="."]
+
+[node name="EnemyEntrance" type="Marker3D" parent="."]
+position = Vector3(12, 0, -5)
+
+[node name="WaveDirector" type="Node" parent="."]
+script = ExtResource("5_director")
+waves = Array[ExtResource("6_wave")]([ExtResource("wave_01"), ExtResource("wave_02"), ExtResource("wave_03"), ExtResource("wave_04"), ExtResource("wave_05"), ExtResource("wave_06"), ExtResource("wave_07"), ExtResource("wave_08"), ExtResource("wave_09"), ExtResource("wave_10")])
+
+[node name="CombatEffects" type="Node3D" parent="."]
+script = ExtResource("7_feedback")
+
+[node name="HUD" parent="." instance=ExtResource("8_hud")]

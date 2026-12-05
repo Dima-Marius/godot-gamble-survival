@@ -1,0 +1,257 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/survival_hud.gd" id="1_hud"]
+
+[sub_resource type="StyleBoxFlat" id="Panel"]
+content_margin_left = 16.0
+content_margin_top = 9.0
+content_margin_right = 16.0
+content_margin_bottom = 9.0
+bg_color = Color(0.055, 0.075, 0.087, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.22, 0.29, 0.31, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+
+[sub_resource type="StyleBoxFlat" id="Track"]
+bg_color = Color(0.15, 0.19, 0.21, 1)
+
+[sub_resource type="StyleBoxFlat" id="HeroFill"]
+bg_color = Color(0.33, 0.73, 0.86, 1)
+
+[sub_resource type="StyleBoxFlat" id="BaseFill"]
+bg_color = Color(0.89, 0.65, 0.32, 1)
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="NoticeTimer" type="Timer" parent="."]
+wait_time = 3.2
+one_shot = true
+
+[node name="Top" type="PanelContainer" parent="."]
+mouse_filter = 2
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0
+anchor_bottom = 0
+offset_left = 18
+offset_top = 15
+offset_right = 235
+offset_bottom = 91
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("Panel")
+
+[node name="Stack" type="VBoxContainer" parent="Top"]
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="Wave" type="Label" parent="Top/Stack"]
+unique_name_in_owner = true
+mouse_filter = 2
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 0.81, 0.49, 1)
+horizontal_alignment = 1
+text = "WAVE 1 / 10"
+
+[node name="Phase" type="Label" parent="Top/Stack"]
+unique_name_in_owner = true
+mouse_filter = 2
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.93, 0.96, 0.96, 1)
+horizontal_alignment = 1
+text = "Preparation"
+
+[node name="Detail" type="Label" parent="Top/Stack"]
+unique_name_in_owner = true
+mouse_filter = 2
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.70, 0.77, 0.78, 1)
+horizontal_alignment = 1
+text = "Next wave in 20s"
+
+[node name="Notice" type="Label" parent="."]
+unique_name_in_owner = true
+mouse_filter = 2
+visible = false
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0
+anchor_bottom = 0
+offset_left = 18
+offset_top = 100
+offset_right = 290
+offset_bottom = 132
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 0
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(1, 0.81, 0.49, 1)
+theme_override_colors/font_shadow_color = Color(0.02, 0.04, 0.04, 1)
+theme_override_constants/shadow_offset_y = 2
+
+[node name="Bottom" type="PanelContainer" parent="."]
+mouse_filter = 2
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -247
+offset_top = -76
+offset_right = 247
+offset_bottom = -15
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("Panel")
+
+[node name="Stats" type="HBoxContainer" parent="Bottom"]
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="Hero" type="VBoxContainer" parent="Bottom/Stats"]
+mouse_filter = 2
+custom_minimum_size = Vector2(158, 0)
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="Line" type="HBoxContainer" parent="Bottom/Stats/Hero"]
+mouse_filter = 2
+
+[node name="HeroLabel" type="Label" parent="Bottom/Stats/Hero/Line"]
+mouse_filter = 2
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.58, 0.85, 0.95, 1)
+horizontal_alignment = 0
+text = "HERO"
+
+[node name="HeroAmount" type="Label" parent="Bottom/Stats/Hero/Line"]
+unique_name_in_owner = true
+mouse_filter = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
+theme_override_font_sizes/font_size = 14
+
+[node name="HeroBar" type="ProgressBar" parent="Bottom/Stats/Hero"]
+unique_name_in_owner = true
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 7)
+show_percentage = false
+theme_override_styles/background = SubResource("Track")
+theme_override_styles/fill = SubResource("HeroFill")
+
+[node name="Base" type="VBoxContainer" parent="Bottom/Stats"]
+mouse_filter = 2
+custom_minimum_size = Vector2(158, 0)
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="Line" type="HBoxContainer" parent="Bottom/Stats/Base"]
+mouse_filter = 2
+
+[node name="BaseLabel" type="Label" parent="Bottom/Stats/Base/Line"]
+mouse_filter = 2
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 0.81, 0.49, 1)
+horizontal_alignment = 0
+text = "FORTRESS"
+
+[node name="BaseAmount" type="Label" parent="Bottom/Stats/Base/Line"]
+unique_name_in_owner = true
+mouse_filter = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
+theme_override_font_sizes/font_size = 14
+
+[node name="BaseBar" type="ProgressBar" parent="Bottom/Stats/Base"]
+unique_name_in_owner = true
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 7)
+show_percentage = false
+theme_override_styles/background = SubResource("Track")
+theme_override_styles/fill = SubResource("BaseFill")
+
+[node name="Purse" type="VBoxContainer" parent="Bottom/Stats"]
+mouse_filter = 2
+custom_minimum_size = Vector2(72, 0)
+theme_override_constants/separation = 0
+
+[node name="PurseLabel" type="Label" parent="Bottom/Stats/Purse"]
+mouse_filter = 2
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 0.81, 0.49, 1)
+horizontal_alignment = 1
+text = "GOLD"
+
+[node name="Gold" type="Label" parent="Bottom/Stats/Purse"]
+unique_name_in_owner = true
+mouse_filter = 2
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.93, 0.96, 0.96, 1)
+horizontal_alignment = 1
+text = "0"
+
+[node name="EndOverlay" type="ColorRect" parent="."]
+unique_name_in_owner = true
+mouse_filter = 0
+visible = false
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.025, 0.04, 0.05, 0.83)
+
+[node name="EndCenter" type="CenterContainer" parent="EndOverlay"]
+mouse_filter = 2
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="EndOverlay/EndCenter"]
+mouse_filter = 2
+custom_minimum_size = Vector2(350, 0)
+theme_override_styles/panel = SubResource("Panel")
+
+[node name="Result" type="VBoxContainer" parent="EndOverlay/EndCenter/Card"]
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="EndTitle" type="Label" parent="EndOverlay/EndCenter/Card/Result"]
+unique_name_in_owner = true
+mouse_filter = 2
+theme_override_font_sizes/font_size = 34
+theme_override_colors/font_color = Color(0.93, 0.96, 0.96, 1)
+horizontal_alignment = 1
+
+[node name="EndDetail" type="Label" parent="EndOverlay/EndCenter/Card/Result"]
+unique_name_in_owner = true
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.93, 0.96, 0.96, 1)
+horizontal_alignment = 1
+
+[node name="Restart" type="Button" parent="EndOverlay/EndCenter/Card/Result"]
+unique_name_in_owner = true
+mouse_filter = 0
+custom_minimum_size = Vector2(144, 40)
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 16
+text = "Restart run"

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="WaveDefinition" format=3]
+
+[ext_resource type="Script" path="res://resources/wave_definition.gd" id="1_wave"]
+[ext_resource type="Script" path="res://resources/enemy_archetype.gd" id="2_type"]
+[ext_resource type="Resource" path="res://resources/grunt.tres" id="g"]
+[ext_resource type="Resource" path="res://resources/runner.tres" id="r"]
+
+[resource]
+script = ExtResource("1_wave")
+enemies = Array[ExtResource("2_type")]([ExtResource("g"), ExtResource("r"), ExtResource("g"), ExtResource("g"), ExtResource("r"), ExtResource("g")])
+spawn_interval = 1.45
+gold_bonus = 30

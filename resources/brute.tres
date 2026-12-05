@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnemyArchetype" format=3]
+
+[ext_resource type="Script" path="res://resources/enemy_archetype.gd" id="1_type"]
+
+[resource]
+script = ExtResource("1_type")
+display_name = "Brute"
+max_health = 144
+move_speed = 1.65
+attack_damage = 24
+attack_interval = 1.45
+gold_reward = 14
+body_radius = 0.68
+body_height = 1.65
+body_color = Color(0.54, 0.31, 0.72, 1)
